@@ -1,0 +1,9 @@
+.env*
+node_modules/
+*.pem
+*.key
+.DS_Store
+*.zip
+*.sig
+*.local
+dist/

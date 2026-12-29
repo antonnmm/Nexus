@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus • Project studio</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<aside>
+  <div class="brand"><svg viewBox="0 0 32 32" width="30" aria-hidden="true"><path fill="#b6f3cb" d="M2 28V4h6l16 16V4h6v24h-6L8 12v16zM12 4h8v8zM12 20l8 8h-8z"/></svg>Nexus</div>
+  <button id="create">＋　New project</button>
+  <small>WORKSPACE</small>
+  <nav id="projects"></nav>
+  <button id="settings">⚙　Settings</button>
+  <div id="device">Connecting…</div>
+</aside>
+<main>
+<header><strong id="name"></strong><div class="tabs"><button id="chat">Chat</button><button id="dashboard">Dashboard</button></div><button id="export">Export brief ↓</button></header>
+<div id="scroll"><section id="view"></section></div>
+<footer>
+<form id="composer">
+<textarea id="prompt" aria-label="Message project lead" placeholder="Describe your idea or answer the last question…" rows="2" required maxlength="5000"></textarea>
+<div class="row"><select id="model" aria-label="Project lead"></select><button type="button" id="team">Review team</button><button class="primary" id="send" aria-label="Send message">↑</button></div>
+</form>
+<div id="notice" role="status"></div>
+</footer>
+</main>
+<dialog><form id="modal"></form></dialog>
+</body></html>

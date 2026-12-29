@@ -1,0 +1,27 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+ b=pw.chromium.launch()
+ p=b.new_page()
+ p.set_default_timeout(3500)
+ p.on('pageerror',lambda e: print(e))
+ p.route("**/update",lambda r:r.fulfill(json={'status':'No release'}))
+
+ p.goto('http://127.0.0.1:47831')
+ p.click('#create')
+ p.fill('#title','Test project')
+ p.click('#modal .primary')
+ p.fill('#prompt','Build a calculator <script>alert(1)</script>')
+ p.click('#send')
+ p.click('#team')
+ p.check('input[type=checkbox]')
+ p.click('#modal .primary')
+ p.click('#dashboard')
+ assert 'Template ready' in p.inner_text('#view')
+ p.reload()
+ p.wait_for_selector('article')
+ assert p.locator('article').count()==5
+ with p.expect_download() as dl:p.click('#export')
+ assert 'calculator' in dl.value.path().read_text()
+ p.click('#settings')
+ p.click('#check')
+ print('Browser smoke test passed')
