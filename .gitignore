@@ -7,3 +7,25 @@ node_modules/
 *.sig
 *.local
 dist/
+
+# Xcode
+.DS_Store
+DerivedData/
+build/
+*.xcuserstate
+**/xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+*.ipa
+*.dmg
+*.pkg
+
+# Swift
+.swiftpm/
+.build/
+
+# Local secrets
+.env
+.env.*
+*.pem
+*.p12
